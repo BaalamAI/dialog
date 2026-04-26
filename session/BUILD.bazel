@@ -1,0 +1,31 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "session",
+    srcs = [
+        "doc.go",
+        "hooks.go",
+        "manager.go",
+        "redis_store.go",
+        "session.go",
+        "store.go",
+        "types.go",
+    ],
+    importpath = "github.com/baalamai/dialog/session",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_redis_go_redis_v9//:go-redis"],
+)
+
+go_test(
+    name = "session_test",
+    srcs = [
+        "memory_store_test.go",
+        "session_test.go",
+    ],
+    embed = [":session"],
+    deps = [
+        "@com_github_redis_go_redis_v9//:go-redis",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

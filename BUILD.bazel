@@ -1,0 +1,10 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+# gazelle:prefix github.com/baalamai/dialog
+
+go_library(
+    name = "dialog",
+    srcs = ["doc.go"],
+    importpath = "github.com/baalamai/dialog",
+    visibility = ["//visibility:public"],
+)

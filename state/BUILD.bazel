@@ -1,0 +1,30 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "state",
+    srcs = [
+        "builder.go",
+        "coerce.go",
+        "doc.go",
+        "mutation.go",
+        "order.go",
+        "phase_flags.go",
+        "ports.go",
+        "state.go",
+        "summary.go",
+    ],
+    importpath = "github.com/baalamai/dialog/state",
+    visibility = ["//visibility:public"],
+    deps = ["//lib/dialog/session"],
+)
+
+go_test(
+    name = "state_test",
+    srcs = ["state_test.go"],
+    embed = [":state"],
+    deps = [
+        "//lib/dialog/session",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)
